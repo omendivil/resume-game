@@ -1,0 +1,26 @@
+[
+  {
+    "id": "system-design-boss",
+    "name": "Scalability Necromancer",
+    "prompt": "How would you design a URL shortener that supports high read traffic and analytics?",
+    "strongAnswer": "Clarify scale and SLA first, then propose write/read paths, hash strategy, caching, datastore partitioning, and asynchronous analytics ingestion. Cover observability, abuse controls, and migration strategy.",
+    "gotchas": [
+      "Skipping capacity estimates and latency targets.",
+      "No plan for hot keys or cache invalidation.",
+      "Ignoring abuse prevention and URL safety checks."
+    ],
+    "xpReward": 120
+  },
+  {
+    "id": "behavioral-boss",
+    "name": "Stakeholder Poltergeist",
+    "prompt": "Tell me about a time project scope changed late. What did you do?",
+    "strongAnswer": "Use STAR with emphasis on tradeoffs: reset objectives with stakeholders, split must-have vs. follow-up scope, shipped an MVP path on time, and documented risks plus post-launch milestones.",
+    "gotchas": [
+      "Sounding reactive instead of proactive.",
+      "Blaming stakeholders without ownership.",
+      "No measurable outcome or lesson learned."
+    ],
+    "xpReward": 90
+  }
+]

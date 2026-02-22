@@ -1,0 +1,20 @@
+[
+  {
+    "id": "react-architecture",
+    "name": "React Architecture",
+    "rarity": "rare",
+    "description": "Designs scalable component boundaries and state flow without over-coupling."
+  },
+  {
+    "id": "node-systems",
+    "name": "Node Systems",
+    "rarity": "epic",
+    "description": "Builds resilient APIs with observability, queues, and fault-tolerant patterns."
+  },
+  {
+    "id": "design-communication",
+    "name": "Design Communication",
+    "rarity": "legendary",
+    "description": "Turns vague asks into clear specs, tradeoffs, and cross-team execution plans."
+  }
+]

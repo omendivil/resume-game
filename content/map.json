@@ -1,0 +1,72 @@
+{
+  "title": "Suburb Siege",
+  "subtitle": "A haunted neighborhood crawl inspired by Zombies Ate My Neighbors.",
+  "tiles": [
+    ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"],
+    ["W", "S", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "W"],
+    ["W", ".", "W", "W", ".", "W", ".", "W", "W", "W", ".", ".", "W"],
+    ["W", ".", ".", ".", ".", "W", ".", ".", ".", "W", ".", ".", "W"],
+    ["W", ".", "W", "W", ".", "W", "W", "W", ".", "W", ".", "W", "W"],
+    ["W", ".", ".", "W", ".", ".", ".", "W", ".", ".", ".", ".", "W"],
+    ["W", "W", ".", "W", "W", "W", "G", "W", "W", "W", ".", "W", "W"],
+    ["W", ".", ".", ".", ".", "W", ".", ".", ".", "W", ".", ".", "W"],
+    ["W", ".", "W", "W", ".", "W", ".", "W", ".", "W", "W", ".", "W"],
+    ["W", ".", ".", "W", ".", ".", ".", "W", ".", ".", ".", ".", "W"],
+    ["W", "W", ".", "W", "W", "W", ".", "W", "W", "W", ".", ".", "W"],
+    ["W", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "W"],
+    ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"]
+  ],
+  "start": {
+    "x": 1,
+    "y": 1
+  },
+  "gate": {
+    "requiredSkills": 2,
+    "lockedMessage": "The cemetery gate is chained. Collect 2 skills to open it.",
+    "unlockedMessage": "The cemetery gate is open. Boss portals are now accessible."
+  },
+  "entities": [
+    {
+      "id": "skill-react",
+      "type": "skill",
+      "x": 3,
+      "y": 3,
+      "contentId": "react-architecture"
+    },
+    {
+      "id": "skill-node",
+      "type": "skill",
+      "x": 10,
+      "y": 5,
+      "contentId": "node-systems"
+    },
+    {
+      "id": "project-portal-1",
+      "type": "project",
+      "x": 2,
+      "y": 9,
+      "contentId": "resume-arcade"
+    },
+    {
+      "id": "project-portal-2",
+      "type": "project",
+      "x": 9,
+      "y": 9,
+      "contentId": "ai-interview-coach"
+    },
+    {
+      "id": "boss-portal-1",
+      "type": "boss",
+      "x": 10,
+      "y": 10,
+      "contentId": "system-design-boss"
+    },
+    {
+      "id": "boss-portal-2",
+      "type": "boss",
+      "x": 6,
+      "y": 11,
+      "contentId": "behavioral-boss"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen text-white font-body;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(42, 94, 54, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 8%, rgba(62, 29, 70, 0.4), transparent 35%),
+    linear-gradient(180deg, #050a08 0%, #0a1913 52%, #130f10 100%);
+}
+
+@layer components {
+  .retro-panel {
+    @apply rounded-md border-2 border-swamp-600 bg-swamp-800/85 shadow-glow;
+  }
+
+  .game-grid {
+    @apply inline-grid gap-1 rounded-md border-2 border-swamp-600 bg-swamp-900/90 p-2;
+  }
+
+  .tile {
+    @apply relative flex items-center justify-center overflow-hidden rounded-sm border border-black/35 text-[0.7rem];
+    width: clamp(30px, 3.2vw, 44px);
+    aspect-ratio: 1 / 1;
+  }
+
+  .tile-floor {
+    background:
+      repeating-linear-gradient(
+        45deg,
+        rgba(114, 176, 83, 0.16) 0 4px,
+        rgba(74, 135, 55, 0.1) 4px 8px
+      ),
+      linear-gradient(180deg, #2d5d35 0%, #173322 100%);
+  }
+
+  .tile-wall {
+    background:
+      repeating-linear-gradient(
+        135deg,
+        rgba(18, 53, 30, 0.95) 0 5px,
+        rgba(35, 86, 50, 0.95) 5px 10px
+      );
+  }
+
+  .tile-gate-locked {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(184, 74, 53, 0.9) 0 3px,
+        rgba(118, 35, 35, 0.95) 3px 6px
+      );
+  }
+
+  .tile-gate-open {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(64, 120, 189, 0.55) 0 3px,
+        rgba(22, 70, 120, 0.7) 3px 6px
+      );
+  }
+
+  .entity-project::after,
+  .entity-skill::after,
+  .entity-boss::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-arcade), monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 8px currentColor;
+    content: attr(data-marker);
+  }
+
+  .entity-project {
+    color: #72f0ff;
+  }
+
+  .entity-skill {
+    color: #b2ff84;
+  }
+
+  .entity-boss {
+    color: #ff9b75;
+  }
+
+  .entity-cleared {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .player-sprite {
+    @apply relative z-10 h-4/5 w-4/5 rounded-sm border-2 border-black/55;
+    background:
+      linear-gradient(180deg, #ffe78f 0%, #ffb93a 45%, #dd7f1f 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 0 8px rgba(255, 201, 86, 0.75);
+    animation: bob 0.75s steps(2, end) infinite;
+  }
+
+  .player-sprite::before {
+    content: "";
+    position: absolute;
+    inset: 18% 12% auto 12%;
+    height: 28%;
+    border-radius: 2px;
+    background: rgba(39, 20, 12, 0.75);
+  }
+
+  .player-sprite::after {
+    content: "";
+    position: absolute;
+    inset: auto 16% 14% 16%;
+    height: 24%;
+    border-radius: 2px;
+    background: rgba(38, 70, 98, 0.85);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}

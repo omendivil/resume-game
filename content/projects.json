@@ -1,0 +1,28 @@
+[
+  {
+    "id": "resume-arcade",
+    "title": "Arcade Resume",
+    "tagline": "A gamified portfolio where recruiters explore projects through level progression.",
+    "stack": ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+    "bullets": [
+      "Built progression-driven UX where content is discovered as game entities.",
+      "Modeled projects and encounters from JSON to separate content from gameplay logic.",
+      "Optimized keyboard-first controls with mobile-friendly fallback movement buttons."
+    ],
+    "demoUrl": "https://example.com/arcade-resume",
+    "githubUrl": "https://github.com/yourname/arcade-resume"
+  },
+  {
+    "id": "ai-interview-coach",
+    "title": "AI Interview Coach",
+    "tagline": "Practice technical interviews with role-based prompts and instant feedback loops.",
+    "stack": ["React", "Node.js", "OpenAI API", "PostgreSQL"],
+    "bullets": [
+      "Implemented scenario templates for frontend, backend, and staff-level interviews.",
+      "Generated actionable feedback with scorecards tied to communication and depth.",
+      "Introduced analytics dashboards to track confidence and response quality over time."
+    ],
+    "demoUrl": "https://example.com/ai-interview-coach",
+    "githubUrl": "https://github.com/yourname/ai-interview-coach"
+  }
+]
