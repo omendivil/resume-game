@@ -16,44 +16,151 @@ body {
 
 @layer components {
   .retro-panel {
-    @apply rounded-md border-2 border-swamp-600 bg-swamp-800/85 shadow-glow;
+    @apply rounded-md border border-swamp-600 bg-swamp-800/80 shadow-glow;
   }
 
-  .game-grid {
-    @apply inline-grid gap-1 rounded-md border-2 border-swamp-600 bg-swamp-900/90 p-2;
+  .world-banner {
+    @apply rounded-md border border-swamp-600 bg-black/30 p-3 backdrop-blur-sm;
+  }
+
+  .world-stage {
+    @apply w-full;
+  }
+
+  .world-viewport {
+    @apply relative w-full overflow-hidden rounded-md border border-slate-500/60;
+    height: min(74vh, 760px);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(190, 227, 255, 0.08), transparent 35%),
+      radial-gradient(circle at 85% 92%, rgba(65, 129, 73, 0.09), transparent 42%),
+      linear-gradient(180deg, #161e1f 0%, #111516 100%);
+  }
+
+  .world-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 12%, transparent 88%, rgba(0, 0, 0, 0.35) 100%),
+      radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+  }
+
+  .world-layer {
+    @apply absolute left-0 top-0;
+    will-change: transform;
+    transition: transform 95ms linear;
+  }
+
+  .world-grid {
+    display: grid;
+    gap: 0;
   }
 
   .tile {
-    @apply relative flex items-center justify-center overflow-hidden rounded-sm border border-black/35 text-[0.7rem];
-    width: clamp(30px, 3.2vw, 44px);
-    aspect-ratio: 1 / 1;
+    @apply relative flex items-center justify-center overflow-hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.34);
+  }
+
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.05), transparent 55%),
+      radial-gradient(circle at 74% 72%, rgba(0, 0, 0, 0.14), transparent 58%);
+    pointer-events: none;
+    mix-blend-mode: soft-light;
   }
 
   .tile-floor {
     background:
       repeating-linear-gradient(
-        45deg,
-        rgba(114, 176, 83, 0.16) 0 4px,
-        rgba(74, 135, 55, 0.1) 4px 8px
+        35deg,
+        rgba(95, 152, 63, 0.26) 0 5px,
+        rgba(63, 108, 41, 0.2) 5px 10px
       ),
-      linear-gradient(180deg, #2d5d35 0%, #173322 100%);
+      linear-gradient(180deg, #305e3c 0%, #1c3423 100%);
+  }
+
+  .tile-path {
+    background:
+      linear-gradient(180deg, rgba(224, 217, 193, 0.45) 0%, rgba(133, 125, 98, 0.55) 100%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(235, 230, 210, 0.26) 0 4px,
+        rgba(108, 101, 74, 0.24) 4px 8px
+      );
   }
 
   .tile-wall {
     background:
       repeating-linear-gradient(
         135deg,
-        rgba(18, 53, 30, 0.95) 0 5px,
-        rgba(35, 86, 50, 0.95) 5px 10px
+        rgba(30, 67, 40, 0.95) 0 5px,
+        rgba(45, 96, 60, 0.95) 5px 10px
       );
+  }
+
+  .tile-building-wall {
+    background:
+      linear-gradient(180deg, #bcbec4 0%, #8e9198 46%, #5b5f68 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(230, 234, 240, 0.22) 0 2px,
+        rgba(56, 61, 74, 0.18) 2px 4px
+      );
+    box-shadow:
+      inset 0 2px 0 rgba(245, 248, 252, 0.45),
+      inset 0 -5px 0 rgba(25, 30, 39, 0.7);
+  }
+
+  .tile-interior-floor {
+    background:
+      repeating-linear-gradient(
+        45deg,
+        rgba(98, 116, 125, 0.72) 0 6px,
+        rgba(65, 80, 90, 0.72) 6px 12px
+      ),
+      linear-gradient(180deg, #75808a 0%, #46505a 100%);
+    box-shadow: inset 0 1px 0 rgba(235, 246, 255, 0.17);
+  }
+
+  .tile-door {
+    background:
+      linear-gradient(180deg, #c79c5b 0%, #8d6732 62%, #61411f 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 230, 176, 0.5),
+      inset 0 -3px 0 rgba(42, 27, 12, 0.75);
+  }
+
+  .tile-room-roof {
+    background:
+      linear-gradient(160deg, #aeb5be 0%, #7f8792 60%, #4f5762 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(232, 240, 248, 0.35),
+      inset 0 -5px 0 rgba(33, 39, 45, 0.78);
+  }
+
+  .tile-room-roof::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background:
+      repeating-linear-gradient(
+        35deg,
+        rgba(242, 249, 255, 0.15) 0 2px,
+        rgba(64, 74, 86, 0.12) 2px 4px
+      );
+    opacity: 0.85;
+    pointer-events: none;
   }
 
   .tile-gate-locked {
     background:
       repeating-linear-gradient(
         90deg,
-        rgba(184, 74, 53, 0.9) 0 3px,
-        rgba(118, 35, 35, 0.95) 3px 6px
+        rgba(196, 76, 60, 0.95) 0 3px,
+        rgba(121, 38, 38, 0.95) 3px 6px
       );
   }
 
@@ -61,8 +168,8 @@ body {
     background:
       repeating-linear-gradient(
         90deg,
-        rgba(64, 120, 189, 0.55) 0 3px,
-        rgba(22, 70, 120, 0.7) 3px 6px
+        rgba(82, 153, 230, 0.58) 0 3px,
+        rgba(30, 84, 138, 0.72) 3px 6px
       );
   }
 
@@ -73,10 +180,11 @@ body {
     inset: 0;
     display: grid;
     place-items: center;
-    font-family: var(--font-arcade), monospace;
-    font-size: 0.55rem;
-    letter-spacing: 0.02em;
-    text-shadow: 0 0 8px currentColor;
+    font-family: var(--font-body), monospace;
+    font-size: 1.1rem;
+    text-shadow:
+      0 0 6px currentColor,
+      0 0 14px currentColor;
     content: attr(data-marker);
   }
 
@@ -94,45 +202,32 @@ body {
 
   .entity-cleared {
     filter: grayscale(1);
-    opacity: 0.45;
+    opacity: 0.38;
   }
 
   .player-sprite {
-    @apply relative z-10 h-4/5 w-4/5 rounded-sm border-2 border-black/55;
-    background:
-      linear-gradient(180deg, #ffe78f 0%, #ffb93a 45%, #dd7f1f 100%);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.35),
-      0 0 8px rgba(255, 201, 86, 0.75);
-    animation: bob 0.75s steps(2, end) infinite;
+    @apply relative z-10 block h-[88%] w-[88%];
+    image-rendering: pixelated;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6))
+      drop-shadow(0 0 6px rgba(255, 224, 168, 0.25));
   }
 
-  .player-sprite::before {
-    content: "";
-    position: absolute;
-    inset: 18% 12% auto 12%;
-    height: 28%;
-    border-radius: 2px;
-    background: rgba(39, 20, 12, 0.75);
+  .player-sprite svg {
+    @apply h-full w-full;
   }
 
-  .player-sprite::after {
-    content: "";
-    position: absolute;
-    inset: auto 16% 14% 16%;
-    height: 24%;
-    border-radius: 2px;
-    background: rgba(38, 70, 98, 0.85);
+  .player-sprite-walking {
+    animation: pixel-step 0.14s steps(2, end) infinite;
   }
 }
 
-@keyframes bob {
+@keyframes pixel-step {
   0%,
   100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 }

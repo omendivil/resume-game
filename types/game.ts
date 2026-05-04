@@ -1,4 +1,4 @@
-export type TileCode = "." | "W" | "G" | "S";
+export type TileCode = "." | "W" | "G" | "S" | "B" | "I" | "D" | "P";
 export type EntityType = "project" | "skill" | "boss";
 export type SkillRarity = "common" | "rare" | "epic" | "legendary";
 
@@ -21,12 +21,23 @@ export interface GateConfig {
   unlockedMessage: string;
 }
 
+export interface RoomZone {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  roofRevealRows?: number;
+}
+
 export interface MapContent {
   title: string;
   subtitle: string;
   tiles: TileCode[][];
   start: Position;
   gate: GateConfig;
+  rooms?: RoomZone[];
   entities: MapEntity[];
 }
 
